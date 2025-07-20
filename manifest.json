@@ -1,19 +1,55 @@
 {
-  "description": "به کمک این افزونه پیام های چت جی پی رو به زبان فارسی درست مشاهده میکنید",
   "manifest_version": 2,
   "name": "ChatGPT-rtl",
-  "version": "1.0",
+  "version": "3.0",
+  "description": "به کمک این افزونه پیام های چت جی پی تی را به زبان فارسی به‌درستی مشاهده می‌کنید.",
   "homepage_url": "https://github.com/Hadi-pd/ChatGPT-RTL",
   "icons": {
     "48": "icons/rtlgpt.png"
   },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.poe.com/*",
+        "*://*.chatbot.theb.ai/*",
+        "*://*.theb.ai/*",
+        "*://gpt.com/*",
+        "*://chat.gpt.com/*",
+        "*://chat.openai.com/*",
+        "*://chatgpt.com/*",
+        "*://chat.qwen.ai/*",
+        "*://chat.deepseek.com/*",
+        "*://claude.ai/*",
+        "*://gemini.google.com/*",
+        "*://groq.com/*",
+        "*://qodo.ai/*",
+        "*://github.com/copilot/*",
+        "*://www.tabnine.com/*",
+        "*://replit.com/*",
+        "*://www.jasper.ai/*",
+        "*://www.copy.ai/*",
+        "*://rytr.me/*",
+        "*://writesonic.com/*",
+        "*://leonardo.ai/*",
+        "*://www.midjourney.com/*",
+        "*://www.synthesia.io/*",
+        "*://labs.openai.com/*", 
+        "*://www.notion.so/*",
+        "*://www.usemotion.com/*",
+        "*://fireflies.ai/*",
+        "*://otter.ai/*",
+        "*://assistant.google.com/*",
+        "*://www.alexa.com/*",
+        "*://www.quillbot.com/*",
+        "*://platform.openai.com/whisper*"
+      ],
+      "js": ["ChatGPT-rtl.js"],
+      "css": ["css/style.css"],
+      "run_at": "document_idle"
+    }
+  ],
   "web_accessible_resources": [
     "css/style.css"
   ],
-  "content_scripts": [
-    {
-      "matches": ["*://*.poe.com/*", "*://*.chatbot.theb.ai/*", "*://gpt.com/*", "*://chat.gpt.com/*", "*://chat.openai.com/*"],
-      "js": ["ChatGPT-rtl.js"]
-    }
-  ]
+  "permissions": []
 }
