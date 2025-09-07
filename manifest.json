@@ -33,7 +33,7 @@
         "*://leonardo.ai/*",
         "*://www.midjourney.com/*",
         "*://www.synthesia.io/*",
-        "*://labs.openai.com/*", 
+        "*://labs.openai.com/*",
         "*://www.notion.so/*",
         "*://www.usemotion.com/*",
         "*://fireflies.ai/*",
@@ -41,15 +41,15 @@
         "*://assistant.google.com/*",
         "*://www.alexa.com/*",
         "*://www.quillbot.com/*",
-        "*://platform.openai.com/whisper*"
+        "*://platform.openai.com/whisper*",
+        "*://duckduckgo.com/*",
+        "*://duck.ai/*"
       ],
       "js": ["ChatGPT-rtl.js"],
       "css": ["css/style.css"],
       "run_at": "document_idle"
     }
   ],
-  "web_accessible_resources": [
-    "css/style.css"
-  ],
+  "web_accessible_resources": ["css/style.css"],
   "permissions": []
 }
