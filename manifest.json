@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "ChatGPT-rtl",
-  "version": "3.0",
+  "version": "3.1",
   "description": "به کمک این افزونه پیام های چت جی پی تی را به زبان فارسی به‌درستی مشاهده می‌کنید.",
   "homepage_url": "https://github.com/Hadi-pd/ChatGPT-RTL",
   "icons": {
