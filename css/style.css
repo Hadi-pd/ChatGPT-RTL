@@ -1,15 +1,144 @@
-/* در فایل style.css */
+/* ============================================================
+   ChatGPT-RTL v4 — استایل اصلی
+   ============================================================ */
 
-.my-button {
-  background-color: #3366cc;
-  color: #ffffff;
-  font-size: 16px;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
+/* ---------- حالت «فقط متن» ---------- */
+
+html.rtl-gpt-text p,
+html.rtl-gpt-text li,
+html.rtl-gpt-text textarea,
+html.rtl-gpt-text input[type="text"],
+html.rtl-gpt-text input[type="search"],
+html.rtl-gpt-text input[type="email"],
+html.rtl-gpt-text input[type="tel"],
+html.rtl-gpt-text [contenteditable="true"],
+html.rtl-gpt-text blockquote {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: plaintext;
 }
 
-.my-button:hover {
-  background-color: #003399;
+html.rtl-gpt-text ol,
+html.rtl-gpt-text ul {
+  direction: rtl !important;
+}
+
+html.rtl-gpt-text pre,
+html.rtl-gpt-text code,
+html.rtl-gpt-text .katex,
+html.rtl-gpt-text .math {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+}
+
+/* ---------- حالت «کل صفحه» ---------- */
+
+html.rtl-gpt-full {
+  direction: rtl !important;
+}
+
+html.rtl-gpt-full body {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+html.rtl-gpt-full p,
+html.rtl-gpt-full li,
+html.rtl-gpt-full textarea,
+html.rtl-gpt-full input[type="text"],
+html.rtl-gpt-full input[type="search"],
+html.rtl-gpt-full [contenteditable="true"],
+html.rtl-gpt-full blockquote {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: plaintext;
+}
+
+html.rtl-gpt-full ol,
+html.rtl-gpt-full ul {
+  direction: rtl !important;
+}
+
+html.rtl-gpt-full pre,
+html.rtl-gpt-full code,
+html.rtl-gpt-full .katex,
+html.rtl-gpt-full .math {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+}
+
+/* ---------- فونت فارسی ---------- */
+
+html.gpt-fonts body,
+html.gpt-fonts p,
+html.gpt-fonts li,
+html.gpt-fonts textarea,
+html.gpt-fonts input,
+html.gpt-fonts button,
+html.gpt-fonts [contenteditable="true"] {
+  font-family: "Vazirmatn", "Vazir", "Iranian Sans", "IRANSans", "Tahoma",
+    "Segoe UI", Tahoma, Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+/* ---------- دکمه شناور ---------- */
+
+#gpt-rtl-toggle {
+  position: fixed;
+  bottom: 22px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
   cursor: pointer;
+  font-family: "Vazirmatn", "Vazir", Tahoma, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.45);
+  overflow: hidden;
+  white-space: nowrap;
+  transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#gpt-rtl-toggle:hover {
+  width: 190px;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(14, 165, 233, 0.55);
+}
+
+#gpt-rtl-toggle:active {
+  transform: translateY(0) scale(0.96);
+}
+
+#gpt-rtl-toggle .gpt-rtl-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  font-size: 20px;
+  flex: 0 0 auto;
+}
+
+#gpt-rtl-toggle .gpt-rtl-label {
+  flex: 0 0 auto;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.2s ease 0.05s, transform 0.2s ease 0.05s;
+}
+
+#gpt-rtl-toggle:hover .gpt-rtl-label {
+  opacity: 1;
+  transform: translateX(0);
 }

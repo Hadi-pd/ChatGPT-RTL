@@ -1,11 +1,42 @@
 {
   "manifest_version": 2,
   "name": "ChatGPT-rtl",
-  "version": "3.1",
-  "description": "به کمک این افزونه پیام های چت جی پی تی را به زبان فارسی به‌درستی مشاهده می‌کنید.",
+  "version": "4.0",
+  "description": "نمایش صحیح و راست‌چین پیام‌های فارسی و عربی در چت‌جی‌پی‌تی و ده‌ها سایت هوش مصنوعی دیگر، به همراه تشخیص خودکار، حالت متن/کل صفحه و فونت فارسی.",
   "homepage_url": "https://github.com/Hadi-pd/ChatGPT-RTL",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chatgpt-rtl@hadipd",
+      "strict_min_version": "91.0"
+    }
+  },
   "icons": {
-    "48": "icons/rtlgpt.png"
+    "16": "icons/rtlgpt.png",
+    "32": "icons/rtlgpt.png",
+    "48": "icons/rtlgpt.png",
+    "64": "icons/rtlgpt.png"
+  },
+  "permissions": ["storage", "activeTab"],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "ChatGPT-RTL",
+    "default_icon": {
+      "16": "icons/rtlgpt.png",
+      "32": "icons/rtlgpt.png",
+      "48": "icons/rtlgpt.png",
+      "64": "icons/rtlgpt.png"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "commands": {
+    "toggle-rtl": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "تغییر جهت متن (راست‌چین/چپ‌چین)"
+    }
   },
   "content_scripts": [
     {
@@ -43,13 +74,29 @@
         "*://www.quillbot.com/*",
         "*://platform.openai.com/whisper*",
         "*://duckduckgo.com/*",
-        "*://duck.ai/*"
+        "*://duck.ai/*",
+        "*://*.perplexity.ai/*",
+        "*://*.you.com/*",
+        "*://*.meta.ai/*",
+        "*://*.grok.com/*",
+        "*://chat.mistral.ai/*",
+        "*://*.huggingface.co/chat/*",
+        "*://*.kimi.com/*",
+        "*://*.monica.im/*",
+        "*://*.deepchat.dev/*",
+        "*://*.nano-gpt.com/*",
+        "*://*.h2o.ai/*",
+        "*://*.mistral.ai/*",
+        "*://*.cerebras.ai/*",
+        "*://*.together.ai/*",
+        "*://*.cohere.com/*",
+        "*://*.abacus.ai/*",
+        "*://*.anthropic.com/claude/*"
       ],
       "js": ["ChatGPT-rtl.js"],
       "css": ["css/style.css"],
       "run_at": "document_idle"
     }
   ],
-  "web_accessible_resources": ["css/style.css"],
-  "permissions": []
+  "web_accessible_resources": ["css/style.css"]
 }
