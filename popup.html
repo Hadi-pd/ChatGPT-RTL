@@ -18,35 +18,47 @@
 
   <button id="mainToggle" class="main-toggle">
     <span id="mainIcon">ع</span>
-    <span id="mainLabel">راست‌چین کن</span>
+    <span id="mainLabel" data-i18n="mainToggleOff"></span>
   </button>
-  <p id="hint" class="hint"></p>
+  <p id="hint" class="hint" data-i18n="hintNone"></p>
 
   <div class="group">
     <label class="row">
-      <span>تشخیص خودکار متن فارسی</span>
+      <span data-i18n="autoDetect"></span>
       <input type="checkbox" id="autoDetect" data-key="autoDetect" />
     </label>
     <label class="row">
-      <span>فونت فارسی</span>
+      <span data-i18n="useFont"></span>
       <input type="checkbox" id="useFont" data-key="useFont" />
     </label>
     <label class="row">
-      <span>نمایش دکمه شناور</span>
+      <span data-i18n="showButton"></span>
       <input type="checkbox" id="showButton" data-key="showButton" />
     </label>
   </div>
 
   <div class="group">
-    <span class="group-title">حالت اعمال</span>
+    <span class="group-title" data-i18n="modeTitle"></span>
     <select id="mode" data-key="mode">
-      <option value="text">فقط متن</option>
-      <option value="full">کل صفحه</option>
+      <option value="text" data-i18n="modeText"></option>
+      <option value="full" data-i18n="modeFull"></option>
     </select>
   </div>
 
-  <footer>میان‌بر صفحه‌کلید: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></footer>
+  <div class="group">
+    <span class="group-title" data-i18n="langTitle"></span>
+    <select id="lang" data-key="lang">
+      <option value="auto" data-i18n="langAuto"></option>
+      <option value="fa" data-i18n="langFa"></option>
+      <option value="ar" data-i18n="langAr"></option>
+    </select>
+  </div>
 
+  <footer>
+    <span data-i18n="shortcut"></span>: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>
+  </footer>
+
+  <script src="i18n.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

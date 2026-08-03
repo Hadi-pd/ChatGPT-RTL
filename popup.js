@@ -1,17 +1,54 @@
 const runtime = typeof browser !== "undefined" ? browser : chrome;
 
-const DEFAULTS = { autoDetect: true, useFont: true, showButton: true, mode: "text" };
+const DEFAULTS = { autoDetect: true, useFont: true, showButton: true, mode: "text", lang: "auto" };
 
 let settings = { ...DEFAULTS };
 let tabId = null;
+let tabState = null;
+let currentLang = "fa";
 
 const $ = (id) => document.getElementById(id);
+
+const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
+
+function applyLang() {
+  currentLang = resolveLang(settings.lang);
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = "rtl";
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  render();
+}
+
+function render() {
+  for (const key of ["autoDetect", "useFont", "showButton"]) {
+    $(key).checked = !!settings[key];
+  }
+  $("mode").value = settings.mode;
+  $("lang").value = settings.lang;
+
+  const btn = $("mainToggle");
+  if (tabState && tabState.isRTL) {
+    btn.classList.add("active");
+    $("mainIcon").textContent = "⇔";
+    $("mainLabel").textContent = t("mainToggleOn");
+    $("hint").textContent = tabState.sitePref === "auto" ? t("hintAuto") : t("hintManual");
+  } else {
+    btn.classList.remove("active");
+    $("mainIcon").textContent = "ع";
+    $("mainLabel").textContent = t("mainToggleOff");
+    $("hint").textContent = tabState ? t("hintManual") : t("hintNone");
+  }
+}
 
 async function init() {
   try {
     const data = await runtime.storage.local.get("settings");
     settings = { ...DEFAULTS, ...(data.settings || {}) };
   } catch (e) {}
+
+  applyLang();
 
   try {
     const [tab] = await runtime.tabs.query({ active: true, currentWindow: true });
@@ -23,51 +60,26 @@ async function init() {
         } catch (e) {}
       }
       try {
-        const state = await runtime.tabs.sendMessage(tabId, { type: "get-state" });
-        render(state);
-        return;
+        tabState = await runtime.tabs.sendMessage(tabId, { type: "get-state" });
       } catch (e) {}
     }
   } catch (e) {}
 
-  render(null);
-}
-
-function render(state) {
-  for (const key of ["autoDetect", "useFont", "showButton"]) {
-    $(key).checked = !!settings[key];
-  }
-  $("mode").value = settings.mode;
-
-  const btn = $("mainToggle");
-  if (state && state.isRTL) {
-    btn.classList.add("active");
-    $("mainIcon").textContent = "⇔";
-    $("mainLabel").textContent = "راست‌چین فعال است — غیرفعال کن";
-    $("hint").textContent =
-      state.sitePref === "auto" ? "به‌صورت خودکار تشخیص داده شد" : "تنظیم دستی برای این سایت";
-  } else {
-    btn.classList.remove("active");
-    $("mainIcon").textContent = "ع";
-    $("mainLabel").textContent = "راست‌چین کن";
-    $("hint").textContent = state
-      ? "برای این سایت"
-      : "در این تب، افزونه روی این سایت اجرا نشده است";
-  }
+  render();
 }
 
 $("mainToggle").addEventListener("click", async () => {
   if (tabId == null) return;
   try {
-    const resp = await runtime.tabs.sendMessage(tabId, { type: "toggle-rtl" });
-    render(resp);
+    tabState = await runtime.tabs.sendMessage(tabId, { type: "toggle-rtl" });
+    render();
   } catch (e) {}
 });
 
 for (const el of document.querySelectorAll("[data-key]")) {
   el.addEventListener("change", async () => {
     const key = el.dataset.key;
-    settings[key] = key === "mode" ? el.value : el.checked;
+    settings[key] = key === "mode" || key === "lang" ? el.value : el.checked;
     try {
       await runtime.storage.local.set({ settings });
     } catch (e) {}
@@ -80,6 +92,7 @@ for (const el of document.querySelectorAll("[data-key]")) {
         });
       } catch (e) {}
     }
+    if (key === "lang") applyLang();
   });
 }
 

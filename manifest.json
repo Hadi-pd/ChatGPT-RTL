@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "ChatGPT-rtl",
-  "version": "4.0",
-  "description": "نمایش صحیح و راست‌چین پیام‌های فارسی و عربی در چت‌جی‌پی‌تی و ده‌ها سایت هوش مصنوعی دیگر، به همراه تشخیص خودکار، حالت متن/کل صفحه و فونت فارسی.",
+  "version": "4.1",
+  "description": "نمایش صحیح و راست‌چین پیام‌های فارسی و عربی در چت‌جی‌پی‌تی و ده‌ها سایت هوش مصنوعی دیگر / عرض النصوص العربية والفارسية من اليمين إلى اليسار في ChatGPT والعديد من مواقع الذكاء الاصطناعي.",
   "homepage_url": "https://github.com/Hadi-pd/ChatGPT-RTL",
   "browser_specific_settings": {
     "gecko": {
@@ -93,7 +93,7 @@
         "*://*.abacus.ai/*",
         "*://*.anthropic.com/claude/*"
       ],
-      "js": ["ChatGPT-rtl.js"],
+      "js": ["i18n.js", "ChatGPT-rtl.js"],
       "css": ["css/style.css"],
       "run_at": "document_idle"
     }

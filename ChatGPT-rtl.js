@@ -1,9 +1,10 @@
 /* ============================================================
-   ChatGPT-RTL v4
+   ChatGPT-RTL v4.1
    - تشخیص خودکار متن فارسی/عربی
    - ذخیره تنظیمات هر سایت
    - دو حالت: فقط متن  یا  کل صفحه
    - دکمه شناور + میان‌بر صفحه‌کلید + پنل تنظیمات
+   - رابط دوزبانه (فارسی / عربی)
    ============================================================ */
 
 const runtime = typeof browser !== "undefined" ? browser : chrome;
@@ -16,15 +17,25 @@ const SITE = (() => {
   }
 })();
 
-const DEFAULTS = { autoDetect: true, useFont: true, showButton: true, mode: "text" };
+const DEFAULTS = {
+  autoDetect: true,
+  useFont: true,
+  showButton: true,
+  mode: "text",
+  lang: "auto",
+};
+
 const RTL_CHARS = /[\u0591-\u07FF\u200F\uFB1D-\uFDFD\uFE70-\uFEFC]/;
 
 const els = { toggle: null };
 let settings = { ...DEFAULTS };
 let sitePref = "auto";   // "auto" | "on" | "off"
 let isRTL = false;
+let currentLang = "fa";
 let originalDir = document.documentElement.getAttribute("dir") || "ltr";
 let detectTimer = null;
+
+const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
 
 /* ---------- ذخیره‌سازی ---------- */
 
@@ -47,6 +58,7 @@ async function loadAll() {
     settings = { ...DEFAULTS };
     sitePref = "auto";
   }
+  currentLang = resolveLang(settings.lang);
 }
 
 /* ---------- اعمال جهت ---------- */
@@ -58,13 +70,7 @@ function applyDirection(active) {
   root.classList.toggle("rtl-gpt-text", active && settings.mode === "text");
   root.classList.toggle("rtl-gpt-full", active && settings.mode === "full");
 
-  if (active && settings.mode === "full") {
-    root.setAttribute("dir", "rtl");
-  } else if (!active) {
-    root.setAttribute("dir", originalDir);
-  } else {
-    root.setAttribute("dir", originalDir);
-  }
+  root.setAttribute("dir", active && settings.mode === "full" ? "rtl" : originalDir);
 
   root.classList.toggle("rtl-gpt-on", active);
   updateButton();
@@ -103,8 +109,8 @@ function buildButton() {
 
   const btn = document.createElement("button");
   btn.id = "gpt-rtl-toggle";
-  btn.title = "تغییر جهت متن (میان‌بر: Alt+Shift+R)";
-  btn.setAttribute("aria-label", "تغییر جهت متن");
+  btn.title = t("toggleTitle");
+  btn.setAttribute("aria-label", t("toggleTitle"));
 
   const icon = document.createElement("span");
   icon.className = "gpt-rtl-icon";
@@ -135,8 +141,11 @@ function updateButton() {
   const icon = btn.querySelector(".gpt-rtl-icon");
   const label = btn.querySelector(".gpt-rtl-label");
 
+  btn.title = t("toggleTitle");
+  btn.setAttribute("aria-label", t("toggleTitle"));
+
   icon.textContent = isRTL ? "⇔" : "ع";
-  label.textContent = isRTL ? "بازگشت به حالت قبل" : "راست‌چین";
+  label.textContent = isRTL ? t("toggleLabelRtl") : t("toggleLabelLtr");
 
   btn.style.right = isRTL ? "auto" : "20px";
   btn.style.left = isRTL ? "20px" : "auto";
@@ -158,7 +167,7 @@ runtime.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   switch (msg.type) {
     case "toggle-rtl":
       toggleRTL();
-      sendResponse({ isRTL, sitePref, site: SITE });
+      sendResponse({ isRTL, sitePref, site: SITE, settings });
       break;
     case "get-state":
       sendResponse({ isRTL, sitePref, site: SITE, settings });
@@ -172,6 +181,10 @@ runtime.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           settings.showButton ? buildButton() : removeButton();
         }
         if (msg.key === "mode") reapply();
+        if (msg.key === "lang") {
+          currentLang = resolveLang(settings.lang);
+          updateButton();
+        }
       }
       sendResponse({ ok: true, isRTL, sitePref, settings });
       break;

@@ -30,6 +30,8 @@ A lightweight extension that fixes right-to-left rendering of Persian and Arabic
   / Uses nicer Persian fonts when available.
 - **پنل تنظیمات** — با کلیک روی آیکن افزونه می‌توانید همه چیز را مدیریت کنید.
   / A settings popup from the toolbar icon.
+- **رابط دوزبانه** — زبان رابط (فارسی یا عربی) را میتوانید به‌صورت دستی از پنل تنظیمات انتخاب کنید.
+  / واجهة ثنائية اللغة — يمكن اختيار لغة الواجهة (الفارسية أو العربية) يدويًا من لوحة الإعدادات.
 - **کدها دست‌نخورده‌اند** — بلوک‌های کد همیشه چپ‌چین می‌مانند.
   / Code blocks always stay LTR.
 
@@ -49,6 +51,7 @@ ChatGPT (chatgpt.com, chat.openai.com), Claude, Gemini, Poe, DeepSeek, Qwen, Gro
 
 ```
 ChatGPT-rtl.js   → اسکریپت اصلی (تشخیص، اعمال جهت، دکمه شناور)
+i18n.js          → دیکشنری دوزبانه فارسی/عربی
 background.js    → مدیریت میان‌بر صفحه‌کلید
 popup.html/js/css → پنل تنظیمات
 css/style.css    → موتور RTL، فونت فارسی و استایل دکمه
@@ -59,5 +62,5 @@ manifest.json    → تنظیمات افزونه (MV2)
 
 ```bash
 # فایل‌های افزونه را zip کنید و نام آن را به .xpi تغییر دهید
-zip -r ChatGPT-rtl.xpi manifest.json background.js popup.html popup.js popup.css ChatGPT-rtl.js css icons
+zip -r ChatGPT-rtl.xpi manifest.json background.js popup.html popup.js popup.css i18n.js ChatGPT-rtl.js css icons
 ```
