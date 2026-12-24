@@ -5,6 +5,7 @@ const DEFAULTS = { autoDetect: true, useFont: true, showButton: true, mode: "tex
 let settings = { ...DEFAULTS };
 let tabId = null;
 let tabState = null;
+let origin = null;
 let currentLang = "fa";
 
 const $ = (id) => document.getElementById(id);
@@ -56,7 +57,9 @@ async function init() {
       tabId = tab.id;
       if (tab.url) {
         try {
-          $("site").textContent = new URL(tab.url).hostname;
+          const url = new URL(tab.url);
+          $("site").textContent = url.hostname;
+          if (url.protocol === "https:" || url.protocol === "http:") origin = `*://${url.hostname}/*`;
         } catch (e) {}
       }
       try {
@@ -65,14 +68,30 @@ async function init() {
     }
   } catch (e) {}
 
+  // the page does not answer: offer to add this site
+  $("addSite").hidden = !!tabState || !origin;
   render();
 }
+
+$("addSite").addEventListener("click", async () => {
+  // must be called directly from the click
+  if (!(await runtime.permissions.request({ origins: [origin] }))) return;
+  await runtime.runtime.sendMessage({ type: "add-site", origin, tabId });
+  window.close();
+});
 
 $("mainToggle").addEventListener("click", async () => {
   if (tabId == null) return;
   try {
     tabState = await runtime.tabs.sendMessage(tabId, { type: "toggle-rtl" });
     render();
+  } catch (e) {}
+});
+
+$("copyLtc").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("ltc").textContent);
+    $("copyLtc").textContent = t("copied");
   } catch (e) {}
 });
 

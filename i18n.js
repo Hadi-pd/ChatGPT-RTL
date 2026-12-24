@@ -25,6 +25,12 @@ const I18N = {
     toggleTitle: "تغییر جهت متن (میان‌بر: Alt+Shift+R)",
     toggleLabelRtl: "بازگشت به حالت قبل",
     toggleLabelLtr: "راست‌چین",
+    addSite: "➕ فعال‌سازی روی این سایت",
+    support: "♥ حمایت از سازنده",
+    supportText: "این افزونه رایگان است. اگر به کارتان آمد، می‌توانید لایت‌کوین (LTC) هدیه دهید.",
+    copyAddress: "کپی آدرس لایت‌کوین",
+    copied: "کپی شد!",
+    otherAddon: "افزونه‌ی دیگر من: Daily Tabs، تب‌های هر روزت با یک کلیک",
   },
   ar: {
     appName: "ChatGPT-RTL",
@@ -47,6 +53,12 @@ const I18N = {
     toggleTitle: "تغيير اتجاه النص (الاختصار: Alt+Shift+R)",
     toggleLabelRtl: "العودة إلى الوضع السابق",
     toggleLabelLtr: "من اليمين لليسار",
+    addSite: "➕ تفعيل على هذا الموقع",
+    support: "♥ ادعم المطوّر",
+    supportText: "هذه الإضافة مجانية. إن أفادتك يمكنك التبرع بعملة لايتكوين (LTC).",
+    copyAddress: "نسخ عنوان لايتكوين",
+    copied: "تم النسخ!",
+    otherAddon: "إضافتي الأخرى: Daily Tabs، ألسنتك اليومية بنقرة واحدة",
   },
 };
 

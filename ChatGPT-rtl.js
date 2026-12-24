@@ -1,11 +1,14 @@
 /* ============================================================
-   ChatGPT-RTL v4.1
+   ChatGPT-RTL v5.0
    - تشخیص خودکار متن فارسی/عربی
    - ذخیره تنظیمات هر سایت
    - دو حالت: فقط متن  یا  کل صفحه
    - دکمه شناور + میان‌بر صفحه‌کلید + پنل تنظیمات
    - رابط دوزبانه (فارسی / عربی)
    ============================================================ */
+
+if (window.__chatgptRtl) throw new Error("ChatGPT-RTL already running");
+window.__chatgptRtl = true;
 
 const runtime = typeof browser !== "undefined" ? browser : chrome;
 
@@ -33,7 +36,9 @@ let sitePref = "auto";   // "auto" | "on" | "off"
 let isRTL = false;
 let currentLang = "fa";
 let originalDir = document.documentElement.getAttribute("dir") || "ltr";
-let detectTimer = null;
+let pending = new Set();
+let scheduled = false;
+let foundRTL = false;
 
 const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
 
@@ -61,18 +66,102 @@ async function loadAll() {
   currentLang = resolveLang(settings.lang);
 }
 
+/* ---------- جهت هر بلوک جداگانه ---------- */
+
+const MARK = "data-crtl";
+const SKIP = "pre, code, kbd, samp, .katex, .math, math, svg, script, style, noscript, textarea, [contenteditable]:not([contenteditable='false']), #gpt-rtl-toggle";
+const BLOCK = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, summary, figcaption, div, section, article";
+
+// راست‌به‌چپ است اگر با حرف فارسی/عربی شروع شود یا دست‌کم ۳۰٪ حروفش فارسی/عربی باشد
+function isRtlText(text) {
+  const letters = text.match(/\p{L}/gu);
+  if (!letters) return false;
+  const rtl = letters.filter((c) => RTL_CHARS.test(c)).length;
+  if (!rtl) return false;
+  return RTL_CHARS.test(letters[0]) || rtl / letters.length >= 0.3;
+}
+
+function ownText(block) {
+  let text = "";
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    if (!walker.currentNode.parentElement.closest(SKIP)) text += walker.currentNode.data + " ";
+  }
+  return text;
+}
+
+function setMark(el, on) {
+  if (on) {
+    if (!el.hasAttribute(MARK)) el.setAttribute(MARK, "rtl");
+  } else {
+    el.removeAttribute(MARK);
+  }
+}
+
+// فهرست و جدول وقتی راست‌چین می‌شوند که بیشترشان فارسی/عربی باشد
+function updateContainer(el) {
+  const box = el.closest("ul, ol, table");
+  if (box) setMark(box, isRtlText(ownText(box)));
+}
+
+function markBlocks(root) {
+  if (!root.isConnected) return;
+  const blocks = new Set();
+  const add = (node) => {
+    const parent = node.parentElement;
+    if (!parent || parent.closest(SKIP)) return;
+    const block = parent.closest(BLOCK);
+    if (block) blocks.add(block);
+  };
+  if (root.nodeType === Node.TEXT_NODE) {
+    add(root);
+  } else {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) add(walker.currentNode);
+  }
+  for (const block of blocks) {
+    const rtl = isRtlText(ownText(block));
+    if (rtl) foundRTL = true;
+    setMark(block, rtl);
+    updateContainer(block);
+  }
+}
+
+// throttle (نه debounce) تا هنگام تایپ تدریجی پاسخ هم اعمال شود
+function schedule(node) {
+  pending.add(node);
+  if (scheduled) return;
+  scheduled = true;
+  setTimeout(() => {
+    scheduled = false;
+    const nodes = pending;
+    pending = new Set();
+    if (!isRTL) return;
+    nodes.forEach(markBlocks);
+    applyPageDirection();
+  }, 150);
+}
+
 /* ---------- اعمال جهت ---------- */
+
+function applyPageDirection() {
+  const full = isRTL && settings.mode === "full" && (foundRTL || sitePref === "on");
+  const root = document.documentElement;
+  root.classList.toggle("rtl-gpt-full", full);
+  if (full) root.setAttribute("dir", "rtl");
+  else if (root.classList.contains("rtl-gpt-dir")) root.setAttribute("dir", originalDir);
+  root.classList.toggle("rtl-gpt-dir", full);
+}
 
 function applyDirection(active) {
   isRTL = active;
-  const root = document.documentElement;
-
-  root.classList.toggle("rtl-gpt-text", active && settings.mode === "text");
-  root.classList.toggle("rtl-gpt-full", active && settings.mode === "full");
-
-  root.setAttribute("dir", active && settings.mode === "full" ? "rtl" : originalDir);
-
-  root.classList.toggle("rtl-gpt-on", active);
+  document.documentElement.classList.toggle("rtl-gpt-on", active);
+  if (active) {
+    markBlocks(document.body);
+  } else {
+    document.querySelectorAll(`[${MARK}]`).forEach((el) => el.removeAttribute(MARK));
+  }
+  applyPageDirection();
   updateButton();
 }
 
@@ -84,22 +173,8 @@ function reapply() {
   applyDirection(isRTL);
 }
 
-/* ---------- تشخیص خودکار ---------- */
-
-function hasRTLText() {
-  try {
-    const text = (document.body.innerText || "").slice(0, 80000);
-    return RTL_CHARS.test(text);
-  } catch (e) {
-    return false;
-  }
-}
-
-function maybeAutoEnable() {
-  if (sitePref !== "auto" || isRTL || !settings.autoDetect) return;
-  if (hasRTLText()) {
-    applyDirection(true);
-  }
+function wantedState() {
+  return sitePref === "on" || (sitePref === "auto" && settings.autoDetect);
 }
 
 /* ---------- دکمه شناور ---------- */
@@ -181,6 +256,7 @@ runtime.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           settings.showButton ? buildButton() : removeButton();
         }
         if (msg.key === "mode") reapply();
+        if (msg.key === "autoDetect") applyDirection(wantedState());
         if (msg.key === "lang") {
           currentLang = resolveLang(settings.lang);
           updateButton();
@@ -194,16 +270,16 @@ runtime.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   return true;
 });
 
-/* ---------- مشاهده تغییرات DOM برای تشخیص خودکار ---------- */
+/* ---------- مشاهده تغییرات DOM ---------- */
 
 function observe() {
-  if (!document.body) return;
-  const mo = new MutationObserver(() => {
-    if (sitePref !== "auto" || isRTL || !settings.autoDetect) return;
-    clearTimeout(detectTimer);
-    detectTimer = setTimeout(maybeAutoEnable, 1200);
-  });
-  mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+  new MutationObserver((changes) => {
+    if (!isRTL) return;
+    for (const change of changes) {
+      if (change.type === "characterData") schedule(change.target);
+      else change.addedNodes.forEach(schedule);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
 }
 
 /* ---------- راه‌اندازی ---------- */
@@ -212,11 +288,7 @@ function observe() {
   await loadAll();
   applyFont(settings.useFont);
 
-  if (sitePref === "on") {
-    applyDirection(true);
-  } else if (sitePref === "auto" && settings.autoDetect) {
-    maybeAutoEnable();
-  }
+  applyDirection(wantedState());
 
   buildButton();
   observe();

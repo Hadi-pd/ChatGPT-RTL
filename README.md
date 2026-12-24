@@ -13,9 +13,10 @@ A lightweight extension that fixes right-to-left rendering of Persian and Arabic
 
 ## ✨ امکانات / Features
 
-- **تشخیص خودکار** — متن فارسی/عربی به‌صورت خودکار شناسایی و راست‌چین می‌شود.
-  / الكشف التلقائي عن النص الفارسي/العربي.
-  / Automatically detects Persian/Arabic text and applies RTL.
+- **تشخیص خودکار برای هر بخش** — فقط متن فارسی/عربی راست‌چین می‌شود و انگلیسی دست‌نخورده می‌ماند (تیتر، جدول و فهرست هم).
+  / Per-block detection: only Persian/Arabic text becomes RTL.
+- **سایت دلخواه** — از پنل، افزونه را روی سایت‌های دیگر فعال کنید.
+  / Add your own sites from the popup.
 - **دو حالت اعمال**:
   - `فقط متن` — فقط جهت متن‌ها اصلاح می‌شود و چیدمان سایت دست‌نخورده می‌ماند.
   - `کل صفحه` — کل رابط کاربری برعکس می‌شود.
@@ -26,8 +27,8 @@ A lightweight extension that fixes right-to-left rendering of Persian and Arabic
   / Keyboard shortcut to toggle.
 - **ذخیره تنظیمات هر سایت** — جهت هر سایت جداگانه به‌خاطر سپرده می‌شود.
   / Per-site settings are remembered.
-- **فونت فارسی** — فونت‌های خوش‌فرم فارسی (Vazirmatn و…) در صورت نصب بودن استفاده می‌شود.
-  / Uses nicer Persian fonts when available.
+- **فونت وزیرمتن داخلی** (مجوز OFL) — فقط روی حروف فارسی/عربی.
+  / Bundled Vazirmatn font (OFL) for Persian/Arabic glyphs only.
 - **پنل تنظیمات** — با کلیک روی آیکن افزونه می‌توانید همه چیز را مدیریت کنید.
   / A settings popup from the toolbar icon.
 - **رابط دوزبانه** — زبان رابط (فارسی یا عربی) را میتوانید به‌صورت دستی از پنل تنظیمات انتخاب کنید.
@@ -39,9 +40,9 @@ A lightweight extension that fixes right-to-left rendering of Persian and Arabic
 
 1. این مخزن را دانلود کنید (`Code → Download ZIP`).
 2. در فایرفاکس آدرس `about:debugging#/runtime/this-firefox` را باز کنید.
-3. روی **Load Temporary Add-on** کلیک کنید و فایل `ChatGPT-rtl.xpi` یا `manifest.json` را انتخاب کنید.
+3. روی **Load Temporary Add-on** کلیک کنید و فایل `manifest.json` را انتخاب کنید.
 
-یا از فایل `ChatGPT-rtl.xpi` داخل این مخزن برای نصب استفاده کنید.
+فایل `ChatGPT-rtl.xpi` داخل مخزن هنوز نسخه‌ی ۴٫۱ است.
 
 ## 🛠 پشتیبانی از سایت‌ها / Supported sites
 
@@ -62,5 +63,5 @@ manifest.json    → تنظیمات افزونه (MV2)
 
 ```bash
 # فایل‌های افزونه را zip کنید و نام آن را به .xpi تغییر دهید
-zip -r ChatGPT-rtl.xpi manifest.json background.js popup.html popup.js popup.css i18n.js ChatGPT-rtl.js css icons
+zip -r ChatGPT-rtl.xpi manifest.json background.js popup.html popup.js popup.css i18n.js ChatGPT-rtl.js css icons fonts
 ```
