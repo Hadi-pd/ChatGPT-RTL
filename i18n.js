@@ -26,6 +26,10 @@ const I18N = {
     toggleLabelRtl: "بازگشت به حالت قبل",
     toggleLabelLtr: "راست‌چین",
     addSite: "➕ فعال‌سازی روی این سایت",
+    support: "♥ حمایت از سازنده",
+    supportText: "این افزونه رایگان است. اگر به کارتان آمد، می‌توانید لایت‌کوین (LTC) هدیه دهید.",
+    copyAddress: "کپی آدرس لایت‌کوین",
+    copied: "کپی شد!",
   },
   ar: {
     appName: "ChatGPT-RTL",
@@ -49,6 +53,10 @@ const I18N = {
     toggleLabelRtl: "العودة إلى الوضع السابق",
     toggleLabelLtr: "من اليمين لليسار",
     addSite: "➕ تفعيل على هذا الموقع",
+    support: "♥ ادعم المطوّر",
+    supportText: "هذه الإضافة مجانية. إن أفادتك يمكنك التبرع بعملة لايتكوين (LTC).",
+    copyAddress: "نسخ عنوان لايتكوين",
+    copied: "تم النسخ!",
   },
 };
 

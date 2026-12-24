@@ -88,6 +88,13 @@ $("mainToggle").addEventListener("click", async () => {
   } catch (e) {}
 });
 
+$("copyLtc").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("ltc").textContent);
+    $("copyLtc").textContent = t("copied");
+  } catch (e) {}
+});
+
 for (const el of document.querySelectorAll("[data-key]")) {
   el.addEventListener("change", async () => {
     const key = el.dataset.key;
