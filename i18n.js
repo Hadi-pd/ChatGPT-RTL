@@ -25,6 +25,7 @@ const I18N = {
     toggleTitle: "تغییر جهت متن (میان‌بر: Alt+Shift+R)",
     toggleLabelRtl: "بازگشت به حالت قبل",
     toggleLabelLtr: "راست‌چین",
+    addSite: "➕ فعال‌سازی روی این سایت",
   },
   ar: {
     appName: "ChatGPT-RTL",
@@ -47,6 +48,7 @@ const I18N = {
     toggleTitle: "تغيير اتجاه النص (الاختصار: Alt+Shift+R)",
     toggleLabelRtl: "العودة إلى الوضع السابق",
     toggleLabelLtr: "من اليمين لليسار",
+    addSite: "➕ تفعيل على هذا الموقع",
   },
 };
 

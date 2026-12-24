@@ -9,6 +9,10 @@
   --green: #22c55e;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;

@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "ChatGPT-rtl",
-  "version": "4.1",
+  "version": "5.0",
   "description": "نمایش صحیح و راست‌چین پیام‌های فارسی و عربی در چت‌جی‌پی‌تی و ده‌ها سایت هوش مصنوعی دیگر / عرض النصوص العربية والفارسية من اليمين إلى اليسار في ChatGPT والعديد من مواقع الذكاء الاصطناعي.",
   "homepage_url": "https://github.com/Hadi-pd/ChatGPT-RTL",
   "browser_specific_settings": {
@@ -16,7 +16,10 @@
     "48": "icons/rtlgpt.png",
     "64": "icons/rtlgpt.png"
   },
-  "permissions": ["storage", "activeTab"],
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
   "browser_action": {
     "default_popup": "popup.html",
     "default_title": "ChatGPT-RTL",
@@ -28,7 +31,9 @@
     }
   },
   "background": {
-    "scripts": ["background.js"]
+    "scripts": [
+      "background.js"
+    ]
   },
   "commands": {
     "toggle-rtl": {
@@ -93,10 +98,20 @@
         "*://*.abacus.ai/*",
         "*://*.anthropic.com/claude/*"
       ],
-      "js": ["i18n.js", "ChatGPT-rtl.js"],
-      "css": ["css/style.css"],
+      "js": [
+        "i18n.js",
+        "ChatGPT-rtl.js"
+      ],
+      "css": [
+        "css/style.css"
+      ],
       "run_at": "document_idle"
     }
   ],
-  "web_accessible_resources": ["css/style.css"]
+  "web_accessible_resources": [
+    "fonts/Vazirmatn.woff2"
+  ],
+  "optional_permissions": [
+    "*://*/*"
+  ]
 }
