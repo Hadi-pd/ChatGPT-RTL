@@ -6,7 +6,7 @@
   "homepage_url": "https://github.com/Hadi-pd/ChatGPT-RTL",
   "browser_specific_settings": {
     "gecko": {
-      "id": "chatgpt-rtl@hadipd",
+      "id": "{5ad22ad7-a261-406b-9bfc-83a02c2533bd}",
       "strict_min_version": "91.0"
     }
   },
